@@ -1,0 +1,433 @@
+/* ═══════════════════════════════════════════════════════════════════
+   WORKSHOP-DIY · MAQUEEN LAB · Multi-Theme Sheet (kids 10y+)
+   5 themes · serious-but-friendly · NO pink, NO violet, NO rainbow
+   Fonts: Righteous (display) · Tajawal (body) · Orbitron (tech accents)
+   Drop-in stylesheet for all workshop-* and start.html files.
+   ═══════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Righteous&family=Tajawal:wght@400;500;700;900&family=Orbitron:wght@500;700&family=JetBrains+Mono:wght@400;700&family=Amiri:wght@400;700&display=swap');
+
+/* ═══════════════════════════════════════════════════════════════════
+   SEMANTIC ALIASES (theme-neutral redirects to canonical tokens)
+   These let pages use the common token names (--accent, --bg-elev,
+   --text-dim, etc.) without theme.css having to define them per-theme.
+   The aliased var() resolves at the using element through the
+   cascade — so [data-theme="forest"] flipping --neon = #a3e635 also
+   flips --accent, --green, --good which point at it.
+   ═══════════════════════════════════════════════════════════════════ */
+:root {
+  /* Color aliases */
+  --accent: var(--neon);
+  --accent2: var(--cyan);
+  --accent-color: var(--neon);
+  --accent-soft: var(--bg-soft);
+  --green: var(--neon);
+  --good: var(--neon);
+  --red: var(--danger);
+  --bad: var(--danger);
+  --warn: var(--amber);
+  --muted: var(--steel);
+
+  /* Surface aliases */
+  --bg-elev: var(--bg-soft);
+  --bg-deep: var(--ink);
+  --panel: var(--bg-card);
+  --card: var(--bg-card);
+  --card2: var(--bg-soft);
+  --card-bg: var(--bg-card);
+  --card-bg-: var(--bg-soft);
+  --card-bg-2: var(--bg-soft);
+  --card-border: var(--border);
+  --card-shadow: var(--shadow);
+  --line: var(--border);
+  --border-color: var(--border);
+
+  /* Text aliases */
+  --text-primary: var(--text);
+  --text-secondary: var(--steel);
+  --text-dim: var(--steel);
+
+  /* Font aliases */
+  --font: var(--font-body);
+  --mono: 'JetBrains Mono', 'Consolas', monospace;
+  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+
+  /* Misc */
+  --white: #fff;
+  --radius: 8px;
+
+  /* Art colors — theme-neutral named accents (used by docs/guide.fr.html
+     and others that want a specific named hue, not a semantic role).
+     These intentionally stay constant across themes. */
+  --pink:   #f472b6;
+  --purple: #a78bfa;
+  --teal:   #14b8a6;
+  --yellow: #fbbf24;
+}
+
+/* ────── 1. CARBON · default · friendly dark navy ──────────────────── */
+[data-theme="carbon"] {
+  --bg: #142036;
+  --bg-card: #1c2a45;
+  --bg-soft: #243456;
+  --grid: rgba(74,222,128,0.04);
+  --neon: #4ade80;       /* friendly green (not too neon) */
+  --cyan: #38bdf8;       /* sky blue */
+  --amber: #fbbf24;      /* warm amber */
+  --orange: #fb923c;     /* warm orange */
+  --danger: #ef4444;     /* clear red */
+  --steel: #a8b8cc;      /* readable muted */
+  --text: #ecf2fa;       /* warm white */
+  --border: #364860;
+  --ink: #0a1220;
+  --paper: #fef9e7;
+  --hero-glow: rgba(74,222,128,0.18);
+  --band1: #4ade80; --band2: #38bdf8; --band3: #fbbf24;
+  --shadow: 0 6px 22px rgba(74,222,128,0.18);
+  --font-display: 'Righteous', 'Tajawal', 'Bangers', sans-serif;
+  --font-body: 'Tajawal', 'Inter', system-ui, sans-serif;
+  --font-tech: 'Orbitron', 'Righteous', sans-serif;
+  /* ── Round-control palette (Classic Pad, Spring Stick, Pendulum,
+     Polar Pad, Aim & Click). 3-stop knob: highlight → mid → shadow. */
+  --joy-knob-hi: #fef9e7;
+  --joy-knob-mid: #fb923c;
+  --joy-knob-lo: #7c2d12;
+  --joy-ring: #4ade80;
+  --joy-tick: rgba(168,184,204,0.18);
+}
+
+/* ────── 2. FOREST · medium · friendly explorer green ─────────────── */
+[data-theme="forest"] {
+  --bg: #1a2e22;
+  --bg-card: #233e2e;
+  --bg-soft: #2d4d3a;
+  --grid: rgba(163,230,53,0.05);
+  --neon: #a3e635;
+  --cyan: #14b8a6;
+  --amber: #facc15;
+  --orange: #f97316;
+  --danger: #dc2626;
+  --steel: #a8c0a8;
+  --text: #f0f5e8;
+  --border: #3d5a45;
+  --ink: #0a1410;
+  --paper: #fef9e7;
+  --hero-glow: rgba(163,230,53,0.20);
+  --band1: #a3e635; --band2: #14b8a6; --band3: #facc15;
+  --shadow: 0 6px 22px rgba(163,230,53,0.18);
+  --font-display: 'Bangers', 'Righteous', sans-serif;
+  --font-body: 'Tajawal', system-ui, sans-serif;
+  --font-tech: 'Orbitron', sans-serif;
+  /* Wood + brass — warm explorer feel */
+  --joy-knob-hi: #fef3c7;
+  --joy-knob-mid: #d97706;
+  --joy-knob-lo: #78350f;
+  --joy-ring: #a3e635;
+  --joy-tick: rgba(168,192,168,0.18);
+}
+
+/* ────── 3. STEEL · medium · industrial sky-blue ──────────────────── */
+[data-theme="steel"] {
+  --bg: #1f2c3e;
+  --bg-card: #283854;
+  --bg-soft: #324666;
+  --grid: rgba(56,189,248,0.06);
+  --neon: #38bdf8;
+  --cyan: #67e8f9;
+  --amber: #fbbf24;
+  --orange: #fb923c;
+  --danger: #ef4444;
+  --steel: #b0c4d8;
+  --text: #f0f6fc;
+  --border: #44587a;
+  --ink: #0a1320;
+  --paper: #f5f9fc;
+  --hero-glow: rgba(56,189,248,0.20);
+  --band1: #38bdf8; --band2: #fbbf24; --band3: #67e8f9;
+  --shadow: 0 6px 22px rgba(56,189,248,0.18);
+  --font-display: 'Orbitron', 'Righteous', sans-serif;
+  --font-body: 'Tajawal', system-ui, sans-serif;
+  --font-tech: 'Orbitron', sans-serif;
+  /* Brushed chrome — industrial */
+  --joy-knob-hi: #f1f5f9;
+  --joy-knob-mid: #94a3b8;
+  --joy-knob-lo: #1e293b;
+  --joy-ring: #38bdf8;
+  --joy-tick: rgba(176,196,216,0.20);
+}
+
+/* ────── 4. PAPER · LIGHT · ivory lab notebook ────────────────────── */
+[data-theme="paper"] {
+  --bg: #fef9e7;
+  --bg-card: #ffffff;
+  --bg-soft: #f5edd0;
+  --grid: rgba(20,40,60,0.03);
+  --neon: #16a34a;
+  --cyan: #0284c7;
+  --amber: #d97706;
+  --orange: #c2410c;
+  --danger: #b91c1c;
+  --steel: #6b7c8e;
+  --text: #1a2230;
+  --border: #d4c8a0;
+  --ink: #0a1018;
+  --paper: #fef9e7;
+  --hero-glow: rgba(22,163,74,0.10);
+  --band1: #16a34a; --band2: #0284c7; --band3: #d97706;
+  --shadow: 0 6px 18px rgba(20,40,60,0.10);
+  --font-display: 'Righteous', 'Bangers', sans-serif;
+  --font-body: 'Tajawal', system-ui, sans-serif;
+  --font-tech: 'Orbitron', sans-serif;
+  /* Soft amber notebook — warm + light */
+  --joy-knob-hi: #fffbeb;
+  --joy-knob-mid: #d97706;
+  --joy-knob-lo: #92400e;
+  --joy-ring: #16a34a;
+  --joy-tick: rgba(20,40,60,0.10);
+}
+
+/* ────── 5. PEARL · LIGHT · cool pearl/ocean ──────────────────────── */
+[data-theme="pearl"] {
+  --bg: #eef3f8;
+  --bg-card: #ffffff;
+  --bg-soft: #dee7f0;
+  --grid: rgba(15,40,60,0.04);
+  --neon: #0e7c6b;
+  --cyan: #0369a1;
+  --amber: #b45309;
+  --orange: #c2410c;
+  --danger: #b91c1c;
+  --steel: #5a6e82;
+  --text: #142030;
+  --border: #b8c4d4;
+  --ink: #0a1018;
+  --paper: #ffffff;
+  --hero-glow: rgba(14,124,107,0.10);
+  --band1: #0e7c6b; --band2: #0369a1; --band3: #b45309;
+  --shadow: 0 6px 18px rgba(20,40,60,0.10);
+  --font-display: 'Righteous', sans-serif;
+  --font-body: 'Tajawal', system-ui, sans-serif;
+  --font-tech: 'Orbitron', sans-serif;
+  /* Cool teal — calm minimal */
+  --joy-knob-hi: #f0f9ff;
+  --joy-knob-mid: #0e7c6b;
+  --joy-knob-lo: #134e4a;
+  --joy-ring: #0369a1;
+  --joy-tick: rgba(20,40,60,0.12);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   GLOBAL TYPOGRAPHY · friendly defaults for kids
+   ═══════════════════════════════════════════════════════════════════ */
+
+html { font-family: var(--font-body, 'Tajawal', system-ui, sans-serif); }
+body { font-family: var(--font-body, 'Tajawal', system-ui, sans-serif); }
+h1, h2, h3, .display { font-family: var(--font-display, 'Righteous', sans-serif); }
+.tech, .tech-label { font-family: var(--font-tech, 'Orbitron', sans-serif); }
+code, .mono, kbd { font-family: 'JetBrains Mono', 'Consolas', monospace; }
+
+/* Restore arabic-friendly sans for RTL */
+[dir="rtl"], body.rtl { font-family: 'Tajawal', 'Amiri', system-ui, sans-serif; }
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3,
+body.rtl h1, body.rtl h2, body.rtl h3 { font-family: 'Tajawal', 'Amiri', sans-serif; letter-spacing: 0; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   WORKSHOP-DIY HEADER + FOOTER · friendly inventor lab
+   ═══════════════════════════════════════════════════════════════════ */
+
+.wd-band {
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--band1), var(--band2), var(--band3), var(--band2), var(--band1), transparent);
+  opacity: 0.7;
+}
+.wd-band-top    { position: sticky; top: 0; z-index: 50; }
+.wd-band-bottom { margin-top: 30px; }
+
+.wd-header {
+  background:
+    radial-gradient(ellipse at top right, var(--hero-glow), transparent 50%),
+    var(--bg-card);
+  border-bottom: 2px solid var(--border);
+  padding: 18px 22px;
+  display: flex; align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  position: relative;
+}
+.wd-header .title-block {
+  display: flex; align-items: center; gap: 14px;
+}
+.wd-header .logo-mark {
+  background: linear-gradient(135deg, var(--neon), var(--cyan));
+  color: var(--ink);
+  padding: 10px 14px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  line-height: 1;
+}
+.wd-header h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--neon);
+}
+.wd-header .subtitle {
+  font-size: 0.8rem;
+  color: var(--steel);
+  letter-spacing: 0.02em;
+  margin-top: 3px;
+  font-family: var(--font-body);
+}
+.wd-header-right {
+  display: flex; align-items: center; gap: 10px;
+  flex-wrap: wrap;
+}
+.wd-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: var(--text);
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+.wd-pill .dot {
+  width: 8px; height: 8px;
+  background: var(--neon);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--neon);
+}
+
+.wd-select {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 12px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px;
+  letter-spacing: 0.02em;
+}
+.wd-select:hover { border-color: var(--neon); }
+.wd-select:focus { outline: none; border-color: var(--neon); box-shadow: 0 0 0 3px rgba(74,222,128,0.25); }
+
+.wd-footer {
+  display: flex; align-items: center; justify-content: center;
+  gap: 14px;
+  padding: 18px 20px;
+  font-size: 0.78rem;
+  color: var(--steel);
+  letter-spacing: 0.02em;
+  flex-wrap: wrap;
+  opacity: 0.85;
+  font-family: var(--font-body);
+}
+.wd-footer:hover { opacity: 1; }
+.wd-footer a {
+  color: var(--neon);
+  text-decoration: none;
+  font-weight: 700;
+}
+.wd-footer a:hover { opacity: 0.7; text-decoration: underline; }
+.wd-footer .sep { color: var(--border); }
+.wd-footer .badge {
+  display: inline-block;
+  padding: 3px 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  color: var(--neon);
+  font-weight: 700;
+}
+
+body.rtl .wd-header,
+[dir="rtl"] .wd-header { flex-direction: row-reverse; }
+body.rtl .wd-footer,
+[dir="rtl"] .wd-footer { flex-direction: row-reverse; }
+
+@media print {
+  .wd-band, .wd-header, .wd-footer { display: none !important; }
+}
+
+/* ===== Language flag pills (SVG-based, OS-independent) ===========================
+   Replaces emoji flags (🇬🇧🇫🇷🇩🇿) which render as plain "GB FR DZ" text on
+   Windows (no emoji flag font). Inline data-URI SVGs ship with the stylesheet —
+   no extra HTTP requests, no missing-glyph fallbacks.
+   Usage:
+     <div class="lang-pills" role="radiogroup" aria-label="Language">
+       <button class="lang-pill active" data-lang="en"><span class="flag flag-en"></span>EN</button>
+       <button class="lang-pill"        data-lang="fr"><span class="flag flag-fr"></span>FR</button>
+       <button class="lang-pill"        data-lang="ar"><span class="flag flag-ar"></span>AR</button>
+     </div>
+   The page's setL(lang) handles the click; .active is toggled by the same code.
+   AR flag = Algerian (green/white halves with red star+crescent), per project policy.
+   ============================================================================== */
+.lang-pills { display: inline-flex; gap: 4px; align-items: center; }
+.lang-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.12s, color 0.12s, background 0.12s;
+}
+.lang-pill:hover  { border-color: var(--neon); color: var(--neon); }
+.lang-pill.active { background: var(--neon); color: var(--ink); border-color: var(--neon); }
+
+/* Flag swatch — fixed 18×12 (3:2). Slight border so white halves don't bleed. */
+.lang-pill .flag {
+  width: 18px; height: 12px;
+  display: inline-block;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border-radius: 2px;
+  border: 1px solid rgba(0,0,0,0.25);
+  flex-shrink: 0;
+}
+
+/* United Kingdom — simplified Union Jack (recognizable at 18×12). */
+.flag-en { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'><rect width='60' height='40' fill='%23012169'/><path d='M0,0 L60,40 M60,0 L0,40' stroke='%23fff' stroke-width='8'/><path d='M0,0 L60,40 M60,0 L0,40' stroke='%23C8102E' stroke-width='4'/><path d='M30,0 v40 M0,20 h60' stroke='%23fff' stroke-width='10'/><path d='M30,0 v40 M0,20 h60' stroke='%23C8102E' stroke-width='6'/></svg>"); }
+
+/* France — vertical tricolore bleu / blanc / rouge. */
+.flag-fr { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'><rect width='20' height='40' fill='%230055A4'/><rect x='20' width='20' height='40' fill='%23fff'/><rect x='40' width='20' height='40' fill='%23EF4135'/></svg>"); }
+
+/* Algeria — green/white vertical halves with red crescent + 5-pt star centered. */
+.flag-ar { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'><rect width='30' height='40' fill='%23006233'/><rect x='30' width='30' height='40' fill='%23fff'/><circle cx='30' cy='20' r='10' fill='%23D21034'/><circle cx='32' cy='20' r='8' fill='%23fff'/><polygon fill='%23D21034' points='30,16 30.9,18.7 33.8,18.8 31.5,20.5 32.4,23.2 30,21.6 27.6,23.2 28.5,20.5 26.2,18.8 29.1,18.7'/></svg>"); }
+
+/* ═══════════════════════════════════════════════════════════════════
+   <select> dropdown options — readability fix
+   ═══════════════════════════════════════════════════════════════════
+   Native browsers paint the OPEN dropdown panel with OS-light
+   background regardless of the <select>'s own color. If the <select>
+   uses a theme color (e.g. var(--text-dim) which is a light sage on
+   the Forest theme), the inherited <option> text becomes invisible
+   on the OS-white panel.
+
+   Force black-on-white for every <option> so the text is always
+   readable in the open dropdown, regardless of theme. The closed
+   <select> still inherits its own color from the page CSS, so the
+   visual styling of the closed pill is unchanged. */
+select option {
+  color: #000;
+  background: #fff;
+  font-weight: normal;
+}
